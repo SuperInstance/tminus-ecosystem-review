@@ -23,8 +23,11 @@ This repo preserves that work so the next agent has full context without re-deri
 | `t-minus-DOCS.md` | `SuperInstance/t-minus` | ~495 lines | Landed (subagent doc) |
 | `t-minus-rs-DOCS.md` | `SuperInstance/t-minus-rs` | ~436 lines | Landed (subagent doc) |
 | `terax-fleet-modules-DOCS.md` | `SuperInstance/terax-fleet-modules` | ~399 lines | Landed (subagent doc) |
+| `tminus-music-DOCS.md` | `SuperInstance/tminus-music` | ~265 lines | Landed (lead agent — 2026-07-16) |
+| `lau-tminus-DOCS.md` | `SuperInstance/lau-tminus` | ~296 lines | Landed (lead agent — 2026-07-16) |
+| `tick-engine-DOCS.md` | `SuperInstance/tick-engine` | ~279 lines | Landed (lead agent — 2026-07-16) |
 
-Three subagents failed to produce DOCS files (tminus-music, lau-tminus, tick-engine) — their session ended mid-flight. The lead agent read `tminus-music/src/lib.rs` and `lau-tminus/src/lib.rs` directly (each is a single-file Rust module), and got partial coverage of `tick-engine` from the head of its lib.rs. Synthesis combines all sources.
+The three subagents that originally failed were re-run after the swarm-tminus v0.2.0 audit. Rather than dispatch subagents again, the lead agent read each single-file Rust module directly (tminus-music: 352 lines, lau-tminus: 1033 lines, tick-engine: 274 lines) and wrote the docs in main session. Each file follows the same template as the original subagent docs: §0 repo at a glance, §1 purpose, §2 public API, §3 strengths/weaknesses, §4 swarm-anchor synergy, §5 cross-references, §6 reading order.
 
 ## The unifying pattern (from SYNTHESIS.md)
 
